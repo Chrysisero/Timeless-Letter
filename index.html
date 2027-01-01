@@ -2470,8 +2470,56 @@
   0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
   100%{opacity:0;transform:translate(-50%,-78%) scale(1.45)}
 }
-</style></head>
+</style>
+<style>
+  #password-gate{
+    position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:
+      radial-gradient(circle at 18% 22%,rgba(255,170,202,.18),transparent 28%),
+      radial-gradient(circle at 82% 74%,rgba(174,151,255,.16),transparent 30%),
+      linear-gradient(145deg,#11162f 0%,#29213f 55%,#4b2d49 100%);
+    color:#fff2f6;transition:opacity .65s ease,visibility .65s ease;
+  }
+  #password-gate[hidden]{display:none}
+  #password-gate.unlocking{opacity:0;visibility:hidden}
+  .password-card{
+    width:min(430px,92vw);padding:34px;border:1px solid rgba(255,226,235,.18);
+    border-radius:28px;background:rgba(24,20,43,.78);
+    box-shadow:0 30px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);
+    text-align:center;backdrop-filter:blur(12px);
+  }
+  .password-heart{font-size:44px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 8px 18px rgba(236,128,167,.28))}
+  .password-card h1{margin:0;font:400 clamp(30px,8vw,42px)/1.1 Georgia,serif;color:#fff3f7}
+  .password-card p{margin:10px 0 24px;color:#d9cad9;font:14px/1.6 system-ui,sans-serif}
+  .password-field{display:flex;flex-direction:column;gap:7px;text-align:left;margin-bottom:14px}
+  .password-field label{font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#efbdcf}
+  .password-field input{width:100%;border:1px solid rgba(255,226,235,.24);border-radius:14px;padding:13px 15px;background:#ffffff10;color:#fff;font:16px system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+  .password-field input:focus{border-color:#ed9aba;box-shadow:0 0 0 3px #ed9aba22}
+  .password-field input.invalid{border-color:#ff8e9e;animation:gate-shake .35s ease}
+  .password-submit{width:100%;margin-top:8px;border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#f19bb8,#bd557f);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(190,86,124,.28)}
+  .password-error{min-height:20px;margin:12px 0 0;color:#ffc1c9;font:12px system-ui,sans-serif}
+  @keyframes gate-shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+  @media(prefers-reduced-motion:reduce){#password-gate,.password-field input.invalid{transition:none!important;animation:none!important}}
+</style>
+</head>
  <body class="ui intro-active">
+  <div id="password-gate" role="dialog" aria-modal="true" aria-labelledby="password-title">
+    <form class="password-card" id="password-form" autocomplete="off">
+      <div class="password-heart" aria-hidden="true">♥</div>
+      <h1 id="password-title">Just for you</h1>
+      <p>A tiny moment of privacy before the surprise begins.</p>
+      <div class="password-field">
+        <label for="password-username">Username</label>
+        <input id="password-username" name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <div class="password-field">
+        <label for="password-password">Password</label>
+        <input id="password-password" name="password" type="password" autocomplete="off" required>
+      </div>
+      <button class="password-submit" type="submit">Unlock the surprise</button>
+      <div class="password-error" id="password-error" role="status" aria-live="polite"></div>
+    </form>
+  </div>
   <div id="desk-lamp-light" aria-hidden="true"></div>
   <div id="desk-vignette" aria-hidden="true"></div>
   <div id="desk-props" aria-label="Desk items you can slide around">
@@ -2632,7 +2680,7 @@
     </div>
   </div>
   <div id="desk-doodle-modal" aria-hidden="true"><div class="desk-doodle-card" role="dialog" aria-modal="true" aria-label="Desk doodle pad"><div class="desk-doodle-head"><span>A little space to doodle</span><button class="desk-doodle-close" type="button" id="desk-doodle-close">Done ✦</button></div><div class="desk-doodle-tools"><button type="button" data-doodle-tool="berry" class="active">Berry pen</button><button type="button" data-doodle-tool="pencil">Pencil</button><button type="button" id="desk-doodle-undo">Undo</button><button type="button" id="desk-doodle-clear">Clear</button></div><canvas id="desk-doodle-canvas" width="900" height="580"></canvas><div class="desk-doodle-hint">Double-click the yellow sticky note to open this pad. Your little sketches stay on this device.</div></div></div>
-  <section id="storybook-intro" aria-label="A little story before your package">
+  <section id="storybook-intro" aria-label="A little story before your package" hidden>
     <div class="story-scene is-startup" id="story-scene" aria-live="polite">
       <div class="intro-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="story-kicker" id="story-kicker">A little surprise is on the way</p>
@@ -3583,6 +3631,79 @@ if (typeof window.THREE === 'undefined') {
   document.head.appendChild(fbScript);
 }
 </script>
+
+<script>
+(function(){
+  var gate = document.getElementById('password-gate');
+  var form = document.getElementById('password-form');
+  var username = document.getElementById('password-username');
+  var password = document.getElementById('password-password');
+  var error = document.getElementById('password-error');
+  var intro = document.getElementById('storybook-intro');
+  if (!gate || !form || !username || !password || !intro) return;
+
+  var audioContext = null;
+  function ensureAudio(){
+    if (!audioContext) {
+      var Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return null;
+      audioContext = new Context();
+    }
+    if (audioContext.state === 'suspended') audioContext.resume().catch(function(){});
+    return audioContext;
+  }
+  function softTone(freq, duration, volume){
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    var now = ctx.currentTime + .01;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.linearRampToValueAtTime(volume, now + .012);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + .02);
+  }
+  function typingSound(){
+    softTone(420 + Math.random() * 90, .055, .018);
+  }
+  function confirmationSound(){
+    softTone(523.25, .32, .055);
+    setTimeout(function(){ softTone(659.25, .42, .052); }, 90);
+  }
+  [username, password].forEach(function(input){
+    input.addEventListener('input', typingSound);
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = username.value.trim() === 'Ingkay' && password.value === '061310';
+    if (!valid) {
+      error.textContent = 'That does not look quite right. Try once more.';
+      [username, password].forEach(function(input){ input.classList.add('invalid'); });
+      setTimeout(function(){
+        [username, password].forEach(function(input){ input.classList.remove('invalid'); });
+      }, 380);
+      softTone(190, .18, .032);
+      return;
+    }
+    error.textContent = '';
+    confirmationSound();
+    gate.classList.add('unlocking');
+    setTimeout(function(){
+      gate.hidden = true;
+      intro.hidden = false;
+      document.body.classList.add('intro-active');
+      username.value = '';
+      password.value = '';
+    }, 620);
+  });
+})();
+</script>
+
 <script>
 (function(){
   var intro = document.getElementById('storybook-intro');

@@ -2291,13 +2291,199 @@
     #outdoor-scene,#outdoor-invite,#light-fireworks,#finale-fireworks,#fireworks-message,.outdoor-stars,.outdoor-heading{transition:none!important;animation:none!important}
   }
   /* LetterV12: paired scene buttons and a calm mountain-night destination. */
-  #stage>#outdoor-invite,#stage>#mountain-invite{position:absolute;bottom:12px;z-index:80;display:none;border:1px solid rgba(255,255,255,.76);border-radius:999px;padding:12px 21px;color:#fffafc;font:600 13px system-ui,-apple-system,sans-serif;letter-spacing:.025em;box-shadow:0 10px 26px rgba(36,20,52,.32),inset 0 1px 0 rgba(255,255,255,.28);cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:transform .24s ease,filter .24s ease}
-  #stage>#outdoor-invite{left:calc(50% - 5px);transform:translateX(-100%);background:linear-gradient(135deg,#8c5291,#534578)}
-  #stage>#mountain-invite{left:calc(50% + 5px);transform:none;background:linear-gradient(135deg,#426d70,#244653)}
-  #stage>#outdoor-invite.is-visible,#stage>#mountain-invite.is-visible{display:block;animation:invite-pop-v12 .42s ease both}
-  #stage>#outdoor-invite:hover{transform:translateX(-100%) translateY(-2px);filter:brightness(1.08)}#stage>#mountain-invite:hover{transform:translateY(-2px);filter:brightness(1.08)}
-  #stage>#outdoor-invite:active{transform:translateX(-100%) scale(.97)}#stage>#mountain-invite:active{transform:scale(.97)}
+  #stage>#outdoor-invite,#stage>#asmr-invite,#stage>#mountain-invite{position:absolute;bottom:12px;z-index:80;display:none;border:1px solid rgba(255,255,255,.76);border-radius:999px;padding:12px 21px;color:#fffafc;font:600 13px system-ui,-apple-system,sans-serif;letter-spacing:.025em;box-shadow:0 10px 26px rgba(36,20,52,.32),inset 0 1px 0 rgba(255,255,255,.28);cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:transform .24s ease,filter .24s ease}
+  #stage>#outdoor-invite{left:calc(50% - 188px);transform:none;background:linear-gradient(135deg,#8c5291,#534578)}
+  #stage>#asmr-invite{
+    left:50%;top:auto;bottom:12px;transform:translateX(-50%);
+    padding:12px 21px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#f19bb8,#bd557f);
+    box-shadow:0 10px 26px rgba(36,20,52,.32),inset 0 1px 0 rgba(255,255,255,.28);
+    border:1px solid rgba(255,255,255,.76);
+    min-width:0;
+    min-height:0;
+    height:auto;
+    width:auto;
+    display:block;
+    overflow:visible;
+    position:absolute!important;
+    text-shadow:none;
+    font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;
+    letter-spacing:.025em;
+  }
+  #stage>#outdoor-invite,
+  #stage>#asmr-invite,
+  #stage>#mountain-invite{
+    width:96px;
+    min-width:96px;
+    height:36px;
+    min-height:36px;
+    padding:0 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    box-sizing:border-box;
+  }
+  #stage>#asmr-invite:before{
+    content:none;
+  }
+  #stage>#asmr-invite:after{
+    content:none;
+  }
+  #stage>#mountain-invite{left:calc(50% + 188px);transform:translateX(-100%);background:linear-gradient(135deg,#426d70,#244653)}
+  #stage>#outdoor-invite.is-visible,#stage>#asmr-invite.is-visible,#stage>#mountain-invite.is-visible{display:flex;animation:invite-pop-v12 .42s ease both}
+  #stage>#outdoor-invite:hover{transform:translateY(-2px);filter:brightness(1.08)}    #stage>#asmr-invite:hover{transform:translateX(-50%) translateY(-2px);filter:brightness(1.08)}#stage>#mountain-invite:hover{transform:translateX(-100%) translateY(-2px);filter:brightness(1.08)}
+  #stage>#outdoor-invite:active{transform:scale(.97)}  #stage>#asmr-invite:active{transform:translateX(-50%) scale(.97)}#stage>#mountain-invite:active{transform:translateX(-100%) scale(.97)}
   @keyframes invite-pop-v12{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  #asmr-scene{
+    position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;
+    padding:clamp(22px,4vw,54px);overflow:hidden;color:#fff4f8;
+    background:radial-gradient(circle at 18% 18%,#e7a9c633,transparent 24%),radial-gradient(circle at 82% 72%,#9e86d433,transparent 28%),linear-gradient(145deg,#17182f,#34253f 58%,#6b3f58);
+    opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.012);transition:opacity .55s ease,visibility .55s ease,transform .55s ease;
+  }
+  #asmr-scene.show{box-shadow:inset 0 0 120px #120d1f88}
+  body.asmr-active #stage,
+  body.asmr-active #desk-props,
+  body.asmr-active #desk-lamp-light,
+  body.asmr-active #desk-vignette{display:none!important}
+  #asmr-scene:after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 100%,#d98dab18,transparent 42%),linear-gradient(180deg,#ffffff08,transparent 18%);
+  }
+  #asmr-scene.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  #asmr-scene:before{
+    content:"";position:absolute;inset:-20%;pointer-events:none;
+    background:radial-gradient(circle,#ffffff12 0 2px,transparent 3px);background-size:42px 42px;
+    mask-image:radial-gradient(circle,#000,transparent 72%);animation:asmr-stars 18s linear infinite;
+  }
+  @keyframes asmr-stars{to{transform:translate3d(42px,42px,0)}}
+  .asmr-shell{position:relative;z-index:1;width:min(980px,96vw);max-height:92vh;overflow:auto;text-align:center;scrollbar-width:none;-ms-overflow-style:none}
+  .asmr-shell::-webkit-scrollbar{display:none}
+  .asmr-kicker{margin:0 0 8px;font:600 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd1e1}
+  .asmr-title{margin:0;font:400 clamp(34px,6vw,58px)/1 Georgia,serif;color:#fff7fb;text-shadow:0 8px 30px #0004}
+  .asmr-copy{margin:10px auto 22px;max-width:560px;color:#eadbe6;font:15px/1.6 system-ui,sans-serif}
+  .asmr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
+  .asmr-card{position:relative;min-height:196px;border:1px solid #ffffff26;border-radius:28px;padding:18px;overflow:hidden;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:0 18px 40px #140e2038,inset 0 1px #ffffff18;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+  .asmr-card:hover{transform:translateY(-4px);background:#ffffff16;border-color:#ffffff42}
+  .asmr-card h3{margin:8px 0 4px;font:600 16px system-ui,sans-serif}
+  .asmr-card p{margin:0;color:#eadbe6;font:12px/1.45 system-ui,sans-serif}
+  .asmr-icon{display:grid;place-items:center;width:78px;height:78px;margin:2px auto 10px;border-radius:50%;font-size:42px;background:#ffffff12;box-shadow:inset 0 1px #ffffff26,0 12px 28px #0003}
+  .asmr-bubble-field{position:absolute;inset:0}
+  .asmr-bubble{position:absolute;border:1px solid #ffffff55;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff9,#f29dbc55 38%,#bd557f22);box-shadow:inset 0 0 18px #ffffff35,0 8px 22px #0004;animation:asmr-pop .62s cubic-bezier(.18,.8,.25,1) forwards}
+  @keyframes asmr-pop{from{scale:.2;opacity:0}45%{scale:1.12;opacity:1}to{scale:1;opacity:.92}}
+  .asmr-bubble.popping{animation:asmr-bubble-pop .36s ease-out forwards}
+  @keyframes asmr-bubble-pop{to{scale:1.7;opacity:0;filter:blur(3px)}}
+  .asmr-bubbles:before{content:"";position:absolute;inset:auto -25% -45% -25%;height:75%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#ffffff22 0 3px,transparent 4px),radial-gradient(circle at 55% 18%,#f29dbc22 0 5px,transparent 6px),radial-gradient(circle at 78% 42%,#bda8ff22 0 4px,transparent 5px);filter:blur(1px)}
+  .asmr-orb .asmr-icon{background:radial-gradient(circle at 32% 28%,#fff8,#ed93b9 32%,#7d55aa);animation:asmr-breathe 4s ease-in-out infinite}
+  .asmr-orb .asmm-orb-ring{position:absolute;left:50%;top:65px;width:98px;height:98px;border:1px solid #ffc9df66;border-radius:50%;transform:translateX(-50%);animation:asmr-orb-ring 3.8s ease-out infinite}
+  .asmr-orb .asmr-icon:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #ffffff22;animation:asmr-orb-ring 3.8s ease-out -.9s infinite}
+  @keyframes asmr-orb-ring{0%{scale:.72;opacity:.8}100%{scale:1.45;opacity:0}}
+  @keyframes asmr-breathe{50%{scale:1.12;box-shadow:0 0 36px #f29dbc66}}
+  .asmr-squish .asmr-icon{transition:transform .18s cubic-bezier(.2,.9,.3,1.5)}
+  .asmr-squish.pressed .asmr-icon{transform:scale(.82,1.12)}
+  .asmr-squish .persian-cat{position:relative;width:86px;height:86px;border:2px solid #f8e4dc;border-radius:46% 46% 42% 42%;background:linear-gradient(145deg,#fff8ef,#dccfd0);box-shadow:inset -8px -12px 18px #9d7f9138,0 14px 28px #0004;overflow:visible}
+  .persian-ear{position:absolute;top:-8px;width:30px;height:34px;border:2px solid #f8e4dc;border-radius:70% 20% 30% 20%;background:#ead8d7;z-index:-1}
+  .persian-ear.ear-left{left:4px;transform:rotate(-24deg)}.persian-ear.ear-right{right:4px;transform:scaleX(-1) rotate(-24deg)}
+  .persian-face{position:absolute;inset:15px 10px 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#efe2df 68%,#d6c3c8)}
+  .persian-eye{position:absolute;top:23px;width:9px;height:12px;border-radius:50%;background:#5d4a62;box-shadow:inset 2px 2px #fff8}
+  .persian-eye.eye-left{left:15px}.persian-eye.eye-right{right:15px}
+  .persian-nose{position:absolute;left:50%;top:38px;width:10px;height:7px;border-radius:50% 50% 60% 60%;background:#e58fa8;transform:translateX(-50%)}
+  .persian-cat.purring{animation:persian-purr .22s ease-in-out infinite alternate}
+  @keyframes persian-purr{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-2px) rotate(1deg)}}
+  .asmr-sound-toggle,.asmr-return{border:1px solid #ffffff55;border-radius:999px;padding:10px 18px;background:#ffffff12;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px #0003}
+  .asmr-controls{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .asmr-rain-window{background:linear-gradient(145deg,#ffffff12,#6d94bd22)}
+  .asmr-rain-window .asmr-icon{background:linear-gradient(180deg,#b8d8e7,#6f91b8);box-shadow:inset 0 2px #ffffff55,0 12px 28px #0003}
+  .asmr-rain-drop{position:absolute;width:2px;height:18px;border-radius:999px;background:#ffffff88;animation:asmr-rain-fall 1.2s linear forwards}
+  @keyframes asmr-rain-fall{from{transform:translateY(-20px);opacity:0}15%{opacity:.8}to{transform:translateY(210px);opacity:0}}
+  .asmr-garden{background:linear-gradient(145deg,#ffffff12,#90c5a422)}
+  .asmr-garden-flower{position:absolute;font-size:26px;animation:asmr-flower-grow .55s cubic-bezier(.2,.9,.25,1.4) both}
+  @keyframes asmr-flower-grow{from{scale:.1;opacity:0}to{scale:1;opacity:1}}
+  .asmr-lantern{background:linear-gradient(145deg,#ffffff12,#f2b85b22)}
+  .asmr-lantern-glow{box-shadow:0 0 28px #ffd08c88,0 0 70px #ffd08c44!important}
+  .asmr-jar-message{position:absolute;left:18px;right:18px;bottom:12px;padding:9px;border-radius:14px;background:#21172eaa;border:1px solid #ffffff22;color:#fff1f7;font:italic 12px/1.35 Georgia,serif;opacity:0;transform:translateY(8px);transition:.35s ease}
+  .asmr-jar-message.show{opacity:1;transform:none}
+  .asmr-piano-keys{display:flex;justify-content:center;gap:4px;margin-top:7px}
+  .asmr-piano-keys button{width:28px;height:44px;border:1px solid #ffffff55;border-radius:6px;background:#fffaf5;color:#5d4055;cursor:pointer;box-shadow:0 5px 12px #0003}
+  .asmr-piano-keys button:nth-child(even){background:#292138;color:#fff}
+  .asmr-color-orb{transition:background .8s ease,box-shadow .8s ease}
+  @media(max-width:680px){.asmr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.asmr-card{min-height:170px;padding:14px}.asmr-shell{max-height:96vh}.asmr-icon{width:58px;height:58px;font-size:30px}.asmr-card h3{font-size:14px}.asmr-card p{font-size:11px}}
+  @media(max-width:430px){.asmr-grid{grid-template-columns:1fr}.asmr-card{min-height:150px}}
+  @media(prefers-reduced-motion:reduce){#asmr-scene:before,.asmr-bubble,.asmr-orb .asmr-icon{animation:none!important}}
+
+  #asmr-detail-scene{
+    position:fixed;inset:0;z-index:3100;display:flex;align-items:center;justify-content:center;
+    padding:24px;overflow:hidden;color:#fff4f8;background:radial-gradient(circle at 50% 18%,#f4bacb26,transparent 30%),linear-gradient(145deg,#17182f,#30223e 58%,#59394f);
+    opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.015);transition:opacity .48s ease,visibility .48s ease,transform .48s ease;
+  }
+  #asmr-detail-scene.show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+  body.asmr-detail-active{overflow:hidden}
+  #asmr-detail-scene{z-index:3100}
+  #asmr-detail-scene .detail-stage,
+  #asmr-detail-scene .detail-canvas,
+  #asmr-detail-scene .detail-heading,
+  #asmr-detail-scene .detail-hint{pointer-events:auto}
+  body.asmr-detail-active #asmr-scene{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  body.asmr-detail-active #asmr-detail-scene{z-index:3100}
+  #asmr-detail-scene .detail-back{position:absolute;left:18px;top:18px;z-index:30;border:1px solid #ffffff55;border-radius:999px;padding:10px 17px;background:#ffffff12;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer}
+  .detail-stage{position:relative;width:min(1100px,96vw);height:min(760px,88vh);display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .detail-heading{position:absolute;top:18px;left:0;right:0;text-align:center;z-index:4;margin:0}
+  .detail-heading h2{margin:0;font:400 clamp(30px,5vw,52px)/1 Georgia,serif;text-shadow:0 8px 28px #0006}
+  .detail-heading p{margin:8px auto 0;color:#eadbe6;font:14px/1.5 system-ui,sans-serif}
+  .detail-canvas{position:absolute;inset:70px 0 34px;overflow:hidden;border-radius:34px;background:#ffffff08;border:1px solid #ffffff18;box-shadow:0 28px 80px #0005,inset 0 1px #ffffff18}
+  .detail-bubble{position:absolute;border:1px solid #ffffff88;border-radius:50%;background:radial-gradient(circle at 30% 24%,#ffffffdd 0 8%,#f5bfd755 28%,#bd557f22 62%,#ffffff08);box-shadow:inset 0 0 24px #ffffff44,0 14px 32px #0005;cursor:pointer;animation:detail-bubble-in .5s cubic-bezier(.18,.8,.25,1.2) both}
+  @keyframes detail-bubble-in{from{scale:.15;opacity:0}to{scale:1;opacity:.92}}
+  .detail-bubble.pop{animation:detail-bubble-pop .38s ease-out forwards}
+  @keyframes detail-bubble-pop{to{scale:1.8;opacity:0;filter:blur(4px)}}
+  .detail-bubble-sheet{position:absolute;inset:6% 7%;border-radius:26px;border:2px solid #ffffff24;background:linear-gradient(145deg,#ffffff12,#f29dbc10);box-shadow:inset 0 0 42px #ffffff10}
+  .detail-orb{width:min(280px,55vw);aspect-ratio:1;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 28%,#fff9 0 8%,#ffd1df 27%,#e68baa 58%,#76518f 100%);box-shadow:0 0 55px #f29dbc88,0 0 130px #bda8ff55,inset 0 5px 16px #ffffff88;cursor:pointer;animation:detail-orb-breathe 5s ease-in-out infinite}
+  .detail-orb:before,.detail-orb:after{content:"";position:absolute;inset:-28px;border:1px solid #ffd9e888;border-radius:50%;animation:detail-orb-ring 4s ease-out infinite}
+  .detail-orb:after{inset:-58px;animation-delay:-1.8s}
+  @keyframes detail-orb-breathe{50%{scale:1.08;filter:brightness(1.08)}}
+  @keyframes detail-orb-ring{0%{scale:.72;opacity:.9}100%{scale:1.25;opacity:0}}
+  .detail-cat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,72vw);height:min(420px,72vh);border:3px solid #fff5ef;border-radius:46% 46% 42% 42%;background:linear-gradient(145deg,#fff8ef,#d9c9ce);box-shadow:inset -18px -22px 30px #8d6f8138,0 30px 65px #0006;cursor:pointer}
+  .detail-cat:after{content:"";position:absolute;left:22%;right:22%;bottom:-52px;height:70px;border-radius:50% 50% 35% 35%;background:linear-gradient(180deg,#eadfdc,#c7b4bf);box-shadow:inset -12px -12px 20px #80697933}
+  .detail-cat .cat-ears{position:absolute;inset:0}
+  .detail-cat .cat-ear{position:absolute;top:-18px;width:90px;height:100px;border:3px solid #fff5ef;border-radius:70% 20% 30% 20%;background:#eadbdc;z-index:-1}
+  .detail-cat .cat-ear:first-child{left:30px;transform:rotate(-22deg)}.detail-cat .cat-ear:last-child{right:30px;transform:scaleX(-1) rotate(-22deg)}
+  .detail-cat .cat-face{position:absolute;inset:52px 36px 34px;border-radius:48%;background:radial-gradient(circle at 35% 30%,#fff,#eadfdf 72%,#d8c3ca)}
+  .detail-cat .cat-face:after{content:"";position:absolute;left:50%;top:76%;width:74px;height:34px;border-radius:50%;background:#ffffff55;transform:translateX(-50%)}
+  .detail-cat .cat-eye{position:absolute;top:78px;width:20px;height:27px;border-radius:50%;background:#504058;box-shadow:inset 5px 5px #ffffff88}
+  .detail-cat .cat-eye.left{left:78px}.detail-cat .cat-eye.right{right:78px}
+  .detail-cat .cat-nose{position:absolute;left:50%;top:123px;width:22px;height:14px;border-radius:50% 50% 65% 65%;background:#df8aa3;transform:translateX(-50%)}
+  .detail-cat.purring{animation:detail-cat-purr .16s ease-in-out infinite alternate}
+  .detail-cat.shy{animation:detail-cat-shy 2.4s cubic-bezier(.22,.84,.25,1) forwards}
+  @keyframes detail-cat-purr{from{transform:translate(-50%,-50%) rotate(-.8deg) translateY(0)}to{transform:translate(-50%,-50%) rotate(.8deg) translateY(-4px)}}
+  @keyframes detail-cat-shy{0%,100%{transform:translate(-50%,-50%)}45%{transform:translate(82%, -50%) rotate(4deg)}55%{transform:translate(82%, -50%) rotate(4deg)}}
+  .detail-stress-cloud{display:none}
+  .detail-stress-cloud:before,.detail-stress-cloud:after{content:"";position:absolute;border-radius:50%;background:#fff}
+  .detail-stress-cloud:before{width:180px;height:180px;left:80px;top:-70px}.detail-stress-cloud:after{width:230px;height:230px;right:55px;top:-95px}
+  .detail-rain{position:absolute;inset:0;background:linear-gradient(180deg,#263d56,#142638 58%,#0c1725);overflow:hidden;cursor:crosshair}
+  .detail-rain:before{content:"";position:absolute;inset:5% 8% 8%;border:8px solid #c9d4df;border-radius:18px;box-shadow:inset 0 0 0 3px #1b2c3e,0 18px 40px #0008,0 0 0 2px #6d7d8c}
+  .detail-rain:after{content:"";position:absolute;left:50%;top:5%;bottom:8%;width:8px;transform:translateX(-50%);background:#c9d4df;box-shadow:0 0 0 3px #1b2c3e}
+  .detail-rain:after{content:"";position:absolute;left:50%;top:5%;bottom:8%;width:8px;transform:translateX(-50%);background:#c9d4df;box-shadow:0 0 0 3px #1b2c3e}
+  .detail-rainbow{position:absolute;left:50%;bottom:12%;width:72%;height:42%;transform:translateX(-50%);border-radius:50% 50% 0 0;border-top:12px solid #ff9fbc88;border-left:12px solid #ffdca688;border-right:12px solid #bda8ff88;filter:drop-shadow(0 0 16px #ffffff44);opacity:.62}
+  .detail-rain-drop{position:absolute;width:3px;height:34px;border-radius:999px;background:linear-gradient(180deg,#ffffff22,#ffffffcc);animation:detail-rain-fall 1.35s linear forwards}
+  @keyframes detail-rain-fall{from{transform:translateY(-80px);opacity:0}15%{opacity:.8}to{transform:translateY(90vh);opacity:0}}
+  .detail-garden{position:absolute;inset:12% 8% 5%;border-radius:45% 45% 18% 18%;background:radial-gradient(circle at 20% 18%,#ffffff22 0 2px,transparent 3px),linear-gradient(180deg,#203a3a 0 45%,#6f4f3c 46% 100%);overflow:hidden}
+  .detail-garden:before{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:radial-gradient(circle at 12% 35%,#8ebf7e22 0 22px,transparent 23px),radial-gradient(circle at 54% 22%,#a8d58d22 0 28px,transparent 29px),radial-gradient(circle at 82% 38%,#83bd7422 0 24px,transparent 25px),linear-gradient(180deg,#4f6f4a,#263e36)}
+  .detail-flower{position:absolute;bottom:18%;font-size:clamp(38px,7vw,78px);animation:detail-flower-grow .75s cubic-bezier(.2,.9,.25,1.4) both}
+  @keyframes detail-flower-grow{from{scale:.1;rotate:-25deg;opacity:0}to{scale:1;rotate:0;opacity:1}}
+  .detail-jar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(230px,48vw);filter:drop-shadow(0 24px 32px #0005);cursor:pointer;transition:transform .3s ease}
+  .detail-jar.open{transform:translate(-50%,-50%) rotate(-4deg) scale(1.08)}
+  .detail-message{position:absolute;left:50%;bottom:8%;max-width:min(520px,86%);width:max-content;padding:16px 22px;border:1px solid #ffffff44;border-radius:18px;background:#25172fcc;color:#fff2f7;font:italic clamp(15px,2vw,20px)/1.45 Georgia,serif;opacity:0;transform:translate(-50%,10px);transition:.45s ease;text-align:center}
+  .detail-message.show{opacity:1;transform:translate(-50%,0)}
+  .detail-piano{display:none}
+  .detail-piano button{width:74px;height:190px;border:1px solid #ffffff88;border-radius:10px 10px 18px 18px;background:linear-gradient(180deg,#fffaf6,#dfd3d5);color:#5f4054;font:700 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 18px 28px #0005}
+  .detail-piano button:nth-child(even){height:150px;background:linear-gradient(180deg,#42324d,#21182d);color:#fff}
+  #asmr-detail-scene[data-detail="lantern"]{background:radial-gradient(circle at 50% 54%,#7b5b4c55,transparent 28%),linear-gradient(180deg,#111423,#241d32 58%,#120f1d)}
+  .detail-lantern{width:min(250px,48vw);aspect-ratio:.78;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:4px solid #b97945;border-radius:38% 38% 22% 22%;background:radial-gradient(circle at 50% 58%,#fff7bd 0 18%,#ffc66d 48%,#bd557f 100%);box-shadow:0 0 40px #ffc66d88,0 0 120px #ffd08c55;cursor:pointer;transition:.8s ease}
+  .detail-lantern.dim{filter:brightness(.55);box-shadow:0 0 18px #ffd08c44}
+  body.asmr-detail-active #asmr-detail-scene .detail-canvas:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff08,transparent 22%,#0002)}
+  .detail-lantern:before{content:"";position:absolute;left:20%;right:20%;top:-28%;height:32%;border:5px solid #b97945;border-bottom:0;border-radius:50% 50% 0 0}
+  .detail-hint{position:absolute;bottom:8px;z-index:4;color:#eadbe6;font:12px system-ui,sans-serif;letter-spacing:.04em}
+
   #mountain-scene{position:fixed;inset:0;z-index:1601;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(30px,5vh,58px) 20px max(22px,env(safe-area-inset-bottom));color:#f5f4ed;background:radial-gradient(ellipse at 72% 28%,rgba(101,128,151,.2),transparent 38%),linear-gradient(180deg,#070f20 0%,#14243a 43%,#263e4b 74%,#152b31 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.012);transition:opacity .65s ease,visibility .65s ease,transform .8s cubic-bezier(.2,.8,.2,1);isolation:isolate}
   #mountain-scene.show{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
   .mountain-stars{position:absolute;inset:0;opacity:.85;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 16%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 28% 30%,#e3e9f5 99%,transparent),radial-gradient(1px 1px at 48% 12%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 83% 19%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 39%,#dbe8f5 99%,transparent),radial-gradient(1px 1px at 66% 44%,#fff 99%,transparent)}
@@ -2306,7 +2492,7 @@
   .mountain-ridges{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.mountain-foreground{position:absolute;z-index:2;inset:auto 0 0;height:24%;background:linear-gradient(180deg,transparent,#07191d 75%);pointer-events:none}
   .mountain-heading{position:relative;z-index:3;text-align:center;max-width:650px;text-shadow:0 3px 22px #0008;margin-top:1vh}.mountain-kicker{font:700 10px system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d6c8d9;margin:0 0 12px}.mountain-heading h2{font:italic clamp(27px,5vw,45px)/1.12 Georgia,serif;margin:0;color:#fffaf2}.mountain-heading p:last-child{font:italic clamp(13px,1.8vw,16px)/1.5 Georgia,serif;color:#d6e0e2;margin:12px auto 0}
   .mountain-footer{position:relative;z-index:4;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:auto;text-shadow:0 2px 14px #0009}.mountain-footer p{font:italic clamp(13px,2vw,17px)/1.5 Georgia,serif;margin:0 0 4px}#mountain-return{border:1px solid #ffffff66;border-radius:999px;padding:10px 18px;background:#101e35b8;color:#f7edf1;font:600 12px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
-  @media(max-width:520px){#stage>#outdoor-invite,#stage>#mountain-invite{bottom:max(10px,env(safe-area-inset-bottom));padding:11px 15px;font-size:12px}#mountain-scene{padding:35px 16px max(18px,env(safe-area-inset-bottom))}.mountain-heading{margin-top:2vh}.mountain-moon{right:12%;top:19%}}
+  @media(max-width:520px){#stage>#outdoor-invite,#stage>#asmr-invite,#stage>#mountain-invite{bottom:max(10px,env(safe-area-inset-bottom));padding:11px 15px;font-size:12px}#mountain-scene{padding:35px 16px max(18px,env(safe-area-inset-bottom))}.mountain-heading{margin-top:2vh}.mountain-moon{right:12%;top:19%}}
   /* Outside scene polish: layered depth, soft shadows, and selectable calm landscapes. */
   #mountain-scene{--scene-sky:linear-gradient(180deg,#070f20 0%,#14243a 43%,#263e4b 74%,#152b31 100%);background:var(--scene-sky)}
   #mountain-scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(4,15,18,.12),transparent 55%);box-shadow:inset 0 -90px 130px rgba(2,12,16,.24)}
@@ -3346,6 +3532,7 @@
      </div>
      <p class="pkg-hint" id="pkg-hint">Swipe or click the pink ribbon to untie it</p>
      <button type="button" id="outdoor-invite">Fireworks</button>
+     <button type="button" id="asmr-invite">Cozy Corner</button>
      <button type="button" id="mountain-invite">Outside</button>
    </div>
    <div id="envelope" class="hidden" aria-label="Interactive envelope. Drag to move, pinch to resize, twist to rotate, double tap to flip.">
@@ -3533,6 +3720,54 @@
      </div>
      <button type="button" class="ribbons-scene-close" id="ribbons-scene-close">Return to the package</button>
    </section>
+   <section id="asmr-scene" aria-label="Cute cozy ASMR and stress-relief activities" aria-hidden="true">
+     <div class="asmr-shell">
+       <p class="asmr-kicker">A little cozy corner</p>
+       <h2 class="asmr-title">Breathe, pop, and unwind</h2>
+       <p class="asmr-copy">Soft little things to touch, tap, squeeze, and watch. Stay as long as you need.</p>
+       <div class="asmr-grid">
+         <button type="button" class="asmr-card asmr-bubbles" data-asmr="bubbles">
+           <span class="asmr-bubble-field" aria-hidden="true"></span>
+           <span class="asmr-icon">🫧</span><h3>Pop the bubbles</h3><p>Tap anywhere on this card to make soft little bubbles.</p>
+         </button>
+         <button type="button" class="asmr-card asmr-orb" data-asmr="orb">
+           <span class="asmm-orb-ring" aria-hidden="true"></span>
+           <span class="asmr-icon">🌸</span><h3>Soft breathing orb</h3><p>Follow the gentle rise and fall whenever the world feels loud.</p>
+         </button>
+         <button type="button" class="asmr-card asmr-squish" data-asmr="squish">
+           <span class="asmr-icon persian-cat" aria-hidden="true">
+             <span class="persian-ear ear-left"></span><span class="persian-ear ear-right"></span>
+             <span class="persian-face"><span class="persian-eye eye-left"></span><span class="persian-eye eye-right"></span><span class="persian-nose"></span></span>
+           </span><h3>Persian purrs</h3><p>Tap the tiny Persian for a deep, cozy purr.</p>
+         </button>
+         <button type="button" class="asmr-card asmr-rain-window" data-asmr="rain">
+           <span class="asmr-icon">🌧️</span><h3>Rainy window</h3><p>Tap for soft raindrops and a quiet little rain shower.</p>
+         </button>
+         <button type="button" class="asmr-card asmr-garden" data-asmr="garden">
+           <span class="asmr-icon">🌱</span><h3>Tiny garden</h3><p>Tap to plant and grow a little flower garden.</p>
+         </button>
+         <button type="button" class="asmr-card asmr-jar" data-asmr="jar">
+           <span class="asmr-icon">🫙</span><h3>Compliment jar</h3><p>Open the jar and find a sweet message for you.</p>
+           <span class="asmr-jar-message" aria-live="polite"></span>
+         </button>
+         <button type="button" class="asmr-card asmr-lantern" data-asmr="lantern">
+           <span class="asmr-icon">🏮</span><h3>Sleepy lantern</h3><p>Tap to warm the room with a soft golden glow.</p>
+         </button>
+       </div>
+       <div class="asmr-controls">
+         <button type="button" class="asmr-sound-toggle" id="asmr-sound-toggle">Sound on ♪</button>
+         <button type="button" class="asmr-return" id="asmr-return">← Back to the package</button>
+       </div>
+     </div>
+   </section>
+   <section id="asmr-detail-scene" aria-label="Cozy interactive activity" aria-hidden="true">
+      <button type="button" class="detail-back" id="asmr-detail-back">← Back to Cozy Corner</button>
+      <div class="detail-stage" id="asmr-detail-stage">
+        <div class="detail-heading"><h2 id="asmr-detail-title"></h2><p id="asmr-detail-copy"></p></div>
+        <div class="detail-canvas" id="asmr-detail-canvas"></div>
+        <div class="detail-hint" id="asmr-detail-hint"></div>
+      </div>
+   </section>
    <section id="outdoor-scene" aria-label="A night outside with fireworks" aria-hidden="true">
      <div class="outdoor-stars" aria-hidden="true"></div>
      <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
@@ -3630,6 +3865,304 @@ if (typeof window.THREE === 'undefined') {
   fbScript.src = 'https://unpkg.com/three@0.160.0/build/three.min.js';
   document.head.appendChild(fbScript);
 }
+</script>
+
+<script>
+(function(){
+ var invite=document.getElementById('asmr-invite');
+ var scene=document.getElementById('asmr-scene');
+ var back=document.getElementById('asmr-return');
+ var soundToggle=document.getElementById('asmr-sound-toggle');
+ var stage=document.getElementById('stage');
+ var packageStage=document.getElementById('package-stage');
+ if(!invite||!scene||!back)return;
+ var soundOn=true,audio=null;
+ var purrIndex=0;
+ var ambientNodes=[];
+ if(scene.parentElement!==document.body)document.body.appendChild(scene);
+ if(stage&&invite.parentElement!==stage)stage.appendChild(invite);
+ function startAmbient(){
+   if(!soundOn||audio) return;
+   var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+   audio=new Ctx();
+   if(audio.state==='suspended')audio.resume();
+   var now=audio.currentTime;
+   var gain=audio.createGain();gain.gain.value=.018;gain.connect(audio.destination);
+   [110,164.81,220].forEach(function(freq,index){
+     var osc=audio.createOscillator(),amp=audio.createGain();
+     osc.type='sine';osc.frequency.value=freq;amp.gain.value=.22/(index+1);
+     osc.connect(amp);amp.connect(gain);osc.start();ambientNodes.push(osc,amp);
+   });
+ }
+ function stopAmbient(){
+   ambientNodes.forEach(function(node){try{node.stop?node.stop():node.disconnect();}catch(e){}});ambientNodes=[];audio=null;
+ }
+ function bubblePop(){
+   if(!soundOn)return;
+   var ctx=audio||startAmbient();if(!ctx||!ctx.createOscillator)return;
+   var now=ctx.currentTime;
+   var osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+   osc.type='sine';
+   osc.frequency.setValueAtTime(620+Math.random()*90,now);
+   osc.frequency.exponentialRampToValueAtTime(330,now+.035);
+   osc.frequency.exponentialRampToValueAtTime(190,now+.14);
+   filter.type='bandpass';filter.frequency.value=540;filter.Q.value=.65;
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.linearRampToValueAtTime(.052,now+.008);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
+   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.13);
+
+   var noise=ctx.createBufferSource(),noiseGain=ctx.createGain(),noiseFilter=ctx.createBiquadFilter();
+   noise.buffer=makeSoftNoise(ctx,.08);
+   noiseFilter.type='lowpass';noiseFilter.frequency.value=780;
+   noiseGain.gain.setValueAtTime(.012,now);noiseGain.gain.exponentialRampToValueAtTime(.0001,now+.11);
+   noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(ctx.destination);noise.start(now);
+ }
+ function makeSoftNoise(ctx,duration){
+   var buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);
+   for(var i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+   return buffer;
+ }
+ function purr(){
+   if(!soundOn)return;
+   var ctx=audio||startAmbient();if(!ctx)return;
+   purrIndex=(purrIndex+1)%10;
+   var now=ctx.currentTime,duration=2.2+(purrIndex%4)*.22;
+   var buffer=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=buffer.getChannelData(0);
+   var last=0,pulseFreq=18+purrIndex*1.7;
+   for(var i=0;i<data.length;i++){
+     var t=i/ctx.sampleRate,white=Math.random()*2-1;
+     last=(last+.18*white)/1.18;
+     var pulse=.55+.45*Math.sin(Math.PI*2*pulseFreq*t);
+     data[i]=last*pulse*(.7+.3*Math.sin(t*Math.PI*2*(32+purrIndex)));
+   }
+   var src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),second=ctx.createOscillator(),secondGain=ctx.createGain();
+   src.buffer=buffer;filter.type='lowpass';filter.frequency.value=210+purrIndex*9;filter.Q.value=1.1;
+   gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.105,now+.28);gain.gain.linearRampToValueAtTime(.082,now+duration-.35);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+   second.type='triangle';second.frequency.value=38+purrIndex*2;
+   secondGain.gain.value=.032;
+   src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(now);
+   second.connect(secondGain);secondGain.connect(ctx.destination);second.start(now);second.stop(now+duration);
+ }
+ function tone(freq,duration,volume){
+   if(!soundOn)return;
+   var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+   if(!audio)audio=new Ctx();
+   if(audio.state==='suspended')audio.resume();
+   var now=audio.currentTime+.01,osc=audio.createOscillator(),gain=audio.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(freq,now);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+   osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+duration+.02);
+ }
+ function sync(){var active=!!(stage&&packageStage&&!stage.classList.contains('hidden')&&!packageStage.classList.contains('hidden'));invite.classList.toggle('is-visible',active);}
+ if(stage&&packageStage){var observer=new MutationObserver(sync);observer.observe(stage,{attributes:true,attributeFilter:['class']});observer.observe(packageStage,{attributes:true,attributeFilter:['class']});sync();}
+ invite.addEventListener('click',function(){
+   var existing=document.getElementById('asmr-scene');
+   if(existing && existing.parentElement!==document.body)document.body.appendChild(existing);
+   scene.classList.add('show');scene.setAttribute('aria-hidden','false');
+   document.body.classList.add('asmr-active');
+   scene.style.opacity='1';
+   scene.style.visibility='visible';
+   scene.style.pointerEvents='auto';
+   scene.style.zIndex='3000';
+   startAmbient();tone(523.25,.35,.035);
+ });
+ back.addEventListener('click',function(){
+   scene.classList.remove('show');scene.setAttribute('aria-hidden','true');
+   document.body.classList.remove('asmr-active');
+   scene.style.opacity='';
+   scene.style.visibility='';
+   scene.style.pointerEvents='';
+   scene.style.zIndex='';
+   tone(392,.28,.028);stopAmbient();
+ });
+ soundToggle.addEventListener('click',function(){
+   soundOn=!soundOn;soundToggle.textContent=soundOn?'Sound on ♪':'Sound off';
+   if(soundOn&&scene.classList.contains('show'))startAmbient();else if(!soundOn)stopAmbient();
+ });
+ var detailScene=document.getElementById('asmr-detail-scene');
+ var detailCanvas=document.getElementById('asmr-detail-canvas');
+ var detailTitle=document.getElementById('asmr-detail-title');
+ var detailCopy=document.getElementById('asmr-detail-copy');
+ var detailHint=document.getElementById('asmr-detail-hint');
+ var detailBack=document.getElementById('asmr-detail-back');
+ var detailTimer=null,detailCleanup=null;
+ function clearDetail(){ if(detailTimer){clearInterval(detailTimer);clearTimeout(detailTimer);detailTimer=null;}if(detailCleanup){detailCleanup();detailCleanup=null;}detailCanvas.innerHTML='';}
+ function spawnDetailBubble(e){
+   var rect=detailCanvas.getBoundingClientRect();
+   var bubble=document.createElement('span');bubble.className='detail-bubble';
+   var size=48+Math.random()*86;bubble.style.width=size+'px';bubble.style.height=size+'px';
+   bubble.style.left=(e.clientX-rect.left-size/2)+'px';bubble.style.top=(e.clientY-rect.top-size/2)+'px';
+   detailCanvas.appendChild(bubble);
+   bubble.addEventListener('click',function(ev){ev.stopPropagation();bubble.classList.add('pop');bubblePop();setTimeout(function(){bubble.remove();},380);});
+ }
+ function openDetail(kind){
+   clearDetail();
+   if(!detailScene || !detailCanvas) return;
+   if(detailScene.parentElement!==document.body)document.body.appendChild(detailScene);
+   var meta={
+     bubbles:['Bubble Garden','A quiet sky filled with soft bubbles. Tap any bubble and watch it disappear.','Tap or drag across the sky'],
+     orb:['Moonflower Breath','Follow the glowing flower as it slowly opens and closes.','Tap the flower for a soft chime'],
+     squish:['Persian Purr','Tap the little Persian and settle into a warm, deep purr.','Tap the cat gently'],
+     rain:['Rain on the Window','A calm window filled with quiet rain. Tap anywhere to make a gentle shower.','Tap the window'],
+     garden:['Tiny Flower Garden','Plant a little flower with every tap and let it slowly bloom.','Tap the garden'],
+     jar:['Compliment Jar','Open the jar whenever you need a small reminder.','Tap the jar'],
+     lantern:['Sleepy Lantern','Warm the room with a soft golden glow.','Tap to brighten or dim']
+   };
+   var info=meta[kind]||meta.bubbles;
+   detailTitle.textContent=info[0];detailCopy.textContent=info[1];detailHint.textContent=info[2];
+   detailScene.dataset.detail=kind;
+   document.body.classList.add('asmr-detail-active');
+   detailScene.classList.add('show');detailScene.setAttribute('aria-hidden','false');detailScene.style.opacity='1';detailScene.style.visibility='visible';detailScene.style.pointerEvents='auto';detailScene.style.zIndex='3100';
+   if(kind==='bubbles'){
+     var sheet=document.createElement('div');sheet.className='detail-bubble-sheet';detailCanvas.appendChild(sheet);
+     for(var i=0;i<18;i++){
+       var bubble=document.createElement('span');bubble.className='detail-bubble';
+       var size=34+Math.random()*42;bubble.style.width=size+'px';bubble.style.height=size+'px';
+       bubble.style.left=(5+Math.random()*86)+'%';bubble.style.top=(8+Math.random()*78)+'%';
+       bubble.dataset.popped='0';sheet.appendChild(bubble);
+       bubble.addEventListener('click',function(e){e.stopPropagation();if(this.dataset.popped==='1')return;this.dataset.popped='1';this.classList.add('pop');bubblePop();setTimeout(function(el){el.remove();},380,this);});
+     }
+   } else if(kind==='orb'){
+     var orb=document.createElement('div');orb.className='detail-orb';detailCanvas.appendChild(orb);
+     orb.addEventListener('click',function(){tone(392,1.35,.025);setTimeout(function(){tone(523.25,1.45,.021);},220);setTimeout(function(){tone(659.25,1.25,.018);},620);});
+   } else if(kind==='squish'){
+     var cat=document.createElement('div');cat.className='detail-cat';
+     cat.innerHTML='<span class="cat-ears"><span class="cat-ear"></span><span class="cat-ear"></span></span><span class="cat-face"><span class="cat-eye left"></span><span class="cat-eye right"></span><span class="cat-nose"></span></span>';
+     detailCanvas.appendChild(cat);
+     cat.addEventListener('click',function(){cat.classList.remove('purring','shy');void cat.offsetWidth;cat.classList.add('purring','shy');purr();setTimeout(function(){cat.classList.remove('purring','shy');},2600+(purrIndex%4)*180);});
+   } else if(kind==='rain'){
+     var rain=document.createElement('div');rain.className='detail-rain';detailCanvas.appendChild(rain);
+     var rainbow=document.createElement('div');rainbow.className='detail-rainbow';rain.appendChild(rainbow);
+     function rainDrop(){var d=document.createElement('span');d.className='detail-rain-drop';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(1.05+Math.random()*.7)+'s';rain.appendChild(d);setTimeout(function(){d.remove();},1900);}
+     detailTimer=setInterval(rainDrop,110);          rain.addEventListener('pointerdown',function(e){for(var i=0;i<8;i++)setTimeout(rainDrop,i*35);tone(240,.22,.018);var fog=document.createElement('span');fog.style.position='absolute';fog.style.left=(e.offsetX-42)+'px';fog.style.top=(e.offsetY-24)+'px';fog.style.width='84px';fog.style.height='48px';fog.style.borderRadius='50%';fog.style.background='#ffffff22';fog.style.filter='blur(10px)';fog.style.pointerEvents='none';rain.appendChild(fog);setTimeout(function(){fog.remove();},4200);});
+   } else if(kind==='garden'){
+     var garden=document.createElement('div');garden.className='detail-garden';detailCanvas.appendChild(garden);
+     var flowerVariants=['🌸','🌼','🌷','🌻','🪻','🌹','🌺','🌻','🌷','🌼','🪷','🌿','💐','🌱','🪻','🌸','🌺','🌹','🌼','🌷','🌻','🪷','🌿','💐'];
+     garden.addEventListener('pointerdown',function(e){var f=document.createElement('span');f.className='detail-flower';f.textContent=flowerVariants[Math.floor(Math.random()*flowerVariants.length)];var r=garden.getBoundingClientRect();f.style.left=(e.clientX-r.left)+'px';f.style.bottom=(r.bottom-e.clientY)+'px';garden.appendChild(f);tone(523.25,.28,.025);});
+   } else if(kind==='jar'){
+     var jar=document.createElement('div');jar.className='detail-jar';jar.textContent='🫙';detailCanvas.appendChild(jar);
+     var message=document.createElement('div');message.className='detail-message';detailCanvas.appendChild(message);
+     var compliments=[
+       'You make ordinary moments feel special.',
+       'Your smile feels like sunshine.',
+       'I am always quietly rooting for you.',
+       'You deserve all the gentle things.',
+       'Even an ordinary day is softer with you in it.',
+       'You are allowed to rest. You are doing better than you think.',
+       'Your presence makes the world feel a little more like home.',
+       'You do not have to be perfect to be deeply loved.',
+       'There is still so much beauty waiting for you.',
+       'You are worthy of every peaceful moment.',
+       'You bring warmth wherever you go.',
+       'Take your time; good things grow gently.',
+       'You are more capable than your worries tell you.',
+       'Your kindness is a quiet kind of magic.',
+       'The little things you do matter more than you know.',
+       'You are never as alone as you may feel.',
+       'You deserve comfort, patience, and softness.',
+       'There is no rush to become anyone but yourself.',
+       'Your heart is beautiful in every season.',
+       'You make people feel seen in the loveliest way.',
+       'Breathe slowly. This moment will pass.',
+       'You are brave in ways that are easy to overlook.',
+       'You deserve to be spoken to with gentleness.',
+       'Your dreams are worth protecting.',
+       'One small step is still meaningful progress.',
+       'You are loved for who you are, not only what you do.',
+       'Let today be gentle with you.',
+       'You have survived every difficult day before this one.',
+       'Your softness is strength.',
+       'Someone is better because you exist.',
+       'You are allowed to begin again.',
+       'You make silence feel less lonely.',
+       'Your laughter is a beautiful little gift.',
+       'Even the quietest courage counts.',
+       'You deserve peace without earning it.',
+       'Your feelings are valid and worthy of care.',
+       'The world is kinder with you in it.',
+       'You are growing, even when it feels slow.',
+       'You are enough for this moment.',
+       'A calm tomorrow is possible.',
+       'Your voice deserves to be heard.',
+       'You bring light without even realizing it.',
+       'There is nothing weak about needing comfort.',
+       'You are a safe place for so many hearts.',
+       'Good things can arrive gently.',
+       'You are allowed to choose rest.',
+       'Your story is still unfolding beautifully.',
+       'You have a heart worth protecting.',
+       'Your existence is already a wonderful thing.',
+       'You make the small moments unforgettable.',
+       'You are not behind; you are becoming.',
+       'A soft heart is not a fragile heart.',
+       'You deserve days that feel light.',
+       'You are someone worth cheering for.',
+       'Your presence feels like coming home.',
+       'You are doing the best you can, and that matters.',
+       'The future can hold softer things.',
+       'You deserve to be cared for without apology.',
+       'Your dreams are allowed to be big.',
+       'You are beautifully, wonderfully yourself.',
+       'Let yourself be proud of how far you have come.',
+       'There is courage in simply continuing.',
+       'You make love feel safe.',
+       'You are worth every gentle word.',
+       'You deserve mornings that do not rush you.',
+       'Your heart knows how to heal.',
+       'You are a little miracle in an ordinary world.',
+       'You are allowed to feel joy without explanation.',
+       'The sky is still beautiful, and so are you.',
+       'You do not have to carry everything alone.',
+       'You make people feel less lonely.',
+       'Your kindness leaves quiet echoes.',
+       'You deserve a life that feels peaceful.',
+       'You are growing in ways no one can see yet.',
+       'There is a place for your softness.',
+       'You are worth waiting for.',
+       'Your gentle heart is a gift.',
+       'You are allowed to celebrate small victories.',
+       'The world needs your light.',
+       'You are loved in more ways than you can count.',
+       'You are stronger than the hard moments.',
+       'You deserve a love that feels calm.',
+       'Your smile can change a whole day.',
+       'You are not too much. You are exactly yourself.',
+       'There is comfort ahead, even if you cannot see it yet.',
+       'You are allowed to pause.',
+       'Your hope matters.',
+       'You are worthy of tenderness.',
+       'You make every room feel warmer.',
+       'You deserve to feel safe in your own heart.',
+       'The little joys are yours to keep.',
+       'You are becoming someone you can be proud of.',
+       'You deserve a peaceful mind.',
+       'Your life has a softness all its own.',
+       'You are held by more love than you realize.',
+       'You are worth every good thing.',
+       'There is still magic in your tomorrow.',
+       'You are deeply, completely worthy.',
+       'Keep going gently. You are enough.',
+       'You are home to someone’s favorite feeling.',
+       'Your presence is a quiet blessing.',
+       'You are loved exactly as you are.'
+     ];
+     jar.addEventListener('click',function(){jar.classList.add('open');message.textContent=compliments[Math.floor(Math.random()*compliments.length)];message.classList.remove('show');void message.offsetWidth;message.classList.add('show');tone(659.25,.7,.026);setTimeout(function(){jar.classList.remove('open');},700);});
+   } else if(kind==='lantern'){
+     var lantern=document.createElement('div');lantern.className='detail-lantern';detailCanvas.appendChild(lantern);
+     lantern.addEventListener('click',function(){lantern.classList.toggle('dim');tone(lantern.classList.contains('dim')?330:523.25,1.1,.026);});
+   }
+ }
+ document.querySelectorAll('.asmr-card').forEach(function(card){
+   card.addEventListener('click',function(e){
+     e.preventDefault();
+     e.stopPropagation();
+     openDetail(card.dataset.asmr);
+   });
+ });
+ window.__openAsmrDetail = openDetail;
+ detailBack.addEventListener('click',function(){clearDetail();document.body.classList.remove('asmr-detail-active');detailScene.classList.remove('show');detailScene.setAttribute('aria-hidden','true');detailScene.style.opacity='';detailScene.style.visibility='';detailScene.style.pointerEvents='';detailScene.style.zIndex='';tone(392,.28,.022);});
+})();
 </script>
 
 <script>
@@ -11208,7 +11741,8 @@ if (typeof window.THREE === 'undefined') {
     ];
 
     // 108 distinct shapes across blooms, rings, stars, romantic symbols, spirals, and celebrations
-    var styles=['peony', 'chrysanthemum', 'dahlia', 'kamuro', 'brocade-crown', 'palm', 'pistil', 'crossette', 'spider', 'time-rain', 'strobe-cluster', 'peony-in-peony', 'lotus-bloom', 'tulip-cup', 'rose-rosette', 'sunflower-head', 'cherry-blossom', 'weeping-willow', 'ring', 'double-ring', 'triple-ring', 'quad-ring', 'saturn-planet', 'tilted-orbit', 'twin-orbits', 'halo-crown', 'eclipse-ring', 'bullseye-burst', 'celestial-armillary', 'pearl-necklace', 'ripple-wave', 'hourglass-rings', 'figure-eight-orbit', 'clover-petals', 'four-leaf-luck', 'mandala-wheel', 'star-5', 'star-6', 'star-8', 'star-12', 'sparkle-diamond', 'square-frame', 'triangle-peak', 'pentagon-crown', 'hexagon-hive', 'octagon-lantern', 'cross-star', 'compass-rose', 'sunburst-rays', 'crescent-moon', 'shooting-comet', 'arrow-burst', 'hourglass-star', 'kite-tail', 'heart', 'double-heart', 'winged-heart', 'infinity-loop', 'ribbon-bow', 'crown-tiara', 'lantern-glow', 'chalice-bloom', 'keyhole-heart', 'butterfly-wings', 'angel-wings', 'starlight-wand', 'sweet-swirl', 'love-knot', 'blossom-heart', 'trident-crest', 'sun-and-heart', 'lantern-wish', 'spiral', 'double-spiral', 'triple-spiral', 'quad-spiral', 'pinwheel-turbine', 'galaxy-vortex', 'fountain-spray', 'waterfall-cascade', 'golden-fibonacci', 'helix-braid', 'tornado-funnel', 'meteor-shower', 'petal-drift', 'firefly-cloud', 'aurora-ribbon', 'spark-fountain', 'cascade-veil', 'whirlpool-ring', 'confetti-burst', 'glitter-shower', 'ribbon-curls', 'starburst-crown', 'diamond-lattice', 'sun-halo-rays', 'twilight-fan', 'petal-whirl', 'lantern-cluster', 'cosmic-wheel', 'crystal-flake', 'spring-sprout', 'velvet-canopy', 'sparkle-arc', 'nova-flash', 'honeycomb-ring', 'dewdrop-spray', 'dream-nebula'];
+    var styles=['peony', 'chrysanthemum', 'dahlia', 'kamuro', 'brocade-crown', 'palm', 'pistil', 'crossette', 'spider', 'time-rain', 'strobe-cluster', 'peony-in-peony', 'lotus-bloom', 'tulip-cup', 'rose-rosette', 'sunflower-head', 'cherry-blossom', 'weeping-willow', 'ring', 'double-ring', 'triple-ring', 'quad-ring', 'saturn-planet', 'tilted-orbit', 'twin-orbits', 'halo-crown', 'eclipse-ring', 'bullseye-burst', 'celestial-armillary', 'pearl-necklace', 'ripple-wave', 'hourglass-rings', 'figure-eight-orbit', 'clover-petals', 'four-leaf-luck', 'mandala-wheel', 'star-5', 'star-6', 'star-8', 'star-12', 'sparkle-diamond', 'square-frame', 'triangle-peak', 'pentagon-crown', 'hexagon-hive', 'octagon-lantern', 'cross-star', 'compass-rose', 'sunburst-rays', 'crescent-moon', 'shooting-comet', 'arrow-burst', 'hourglass-star', 'kite-tail', 'heart', 'double-heart', 'winged-heart', 'infinity-loop', 'ribbon-bow', 'crown-tiara', 'lantern-glow', 'chalice-bloom', 'keyhole-heart', 'butterfly-wings', 'angel-wings', 'starlight-wand', 'sweet-swirl', 'love-knot', 'blossom-heart', 'trident-crest', 'sun-and-heart', 'lantern-wish', 'spiral', 'double-spiral', 'triple-spiral', 'quad-spiral', 'pinwheel-turbine', 'galaxy-vortex', 'fountain-spray', 'waterfall-cascade', 'golden-fibonacci', 'helix-braid', 'tornado-funnel', 'meteor-shower', 'petal-drift', 'firefly-cloud', 'aurora-ribbon', 'spark-fountain', 'cascade-veil', 'whirlpool-ring', 'confetti-burst', 'glitter-shower', 'ribbon-curls', 'starburst-crown', 'diamond-lattice', 'sun-halo-rays', 'twilight-fan', 'petal-whirl', 'lantern-cluster', 'cosmic-wheel', 'crystal-flake', 'spring-sprout', 'velvet-canopy', 'sparkle-arc', 'nova-flash', 'honeycomb-ring', 'dewdrop-spray', 'dream-nebula',
+      'cupcake-sprinkles','ice-cream-cone','birthday-cake','candle-flame','gift-box','ribbon-present','balloon','balloon-bunch','paper-plane','hot-air-balloon','rocket','ufo','satellite','moon-smile','planet-ring','rainbow','cloud-rain','umbrella','dainty-flower','tulip-bloom','rose-bloom','cherry-twin','strawberry','blueberry','lemon-slice','watermelon-slice','donut','lollipop','candy-cane','macaron','teacup','coffee-cup','milk-bottle','bunny-face','cat-face','panda-face','fox-face','puppy-face','teddy-face','bee','ladybug','dragonfly','hummingbird','whale','dolphin','turtle','crab','fish-school','jellyfish','octopus','mermaid-tail','castle','fairy-wand','magic-bottle','diamond-ring','wedding-bells','perfume-bottle','camera','open-book','feather','quill','paintbrush','artist-palette','piano','guitar','violin','headphones','disco-ball','cocktail-glass','champagne-glass','birthday-candle','present-stack','snowflake','snowman','christmas-tree','gingerbread','stocking','letter-heart','initial-I','initial-K','ampersand','two-rings','linked-hearts','padlock-heart','key-heart','calendar-heart','shooting-heart','paper-heart','kite','kite-tail-heart','rainbow-heart','music-note','double-note','treble-clef','butterfly-couple','angel-couple','constellation-heart','constellation-initial','star-map','moon-and-star','sun-and-moon','cloud-heart','sparkle-envelope','flower-crown','garland','confetti-rain','glitter-rain','petal-rain','aurora-heart','dream-cloud','wish-star','love-locket','promise-ring','cup-of-love','sweet-star','kiss-mark'];
 
     var audio=null,master=null,noiseBuffer=null,lastSoundTime=0;
     function audioReady(){
@@ -11330,6 +11864,31 @@ if (typeof window.THREE === 'undefined') {
 
       // Specific named shape formulas across all 108 varieties
       switch(style){
+        case 'ingkay-firework': {
+          var font={
+            I:['100','100','100','100','100','100','111'],
+            N:['10001','11001','10101','10011','10001','10001','10001'],
+            G:['01111','10000','10000','10111','10001','10001','01111'],
+            K:['10001','10010','10100','11000','10100','10010','10001'],
+            A:['00100','01010','10001','11111','10001','10001','10001'],
+            Y:['10001','10001','01010','00100','00100','00100','00100']
+          };
+          var letters=['I','N','G','K','A','Y'];
+          var active=[];
+          for(var li=0;li<letters.length;li++){
+            var rows=font[letters[li]];
+            for(var ry=0;ry<rows.length;ry++){
+              for(var rx=0;rx<rows[ry].length;rx++){
+                if(rows[ry].charAt(rx)==='1')active.push({x:li*6+rx,y:ry});
+              }
+            }
+          }
+          var point=active[i%active.length];
+          var px=(point.x-(letters.length*6-1)/2)*.145;
+          var py=(point.y-3)*-.145;
+          var jitter=((i/active.length)%1-.5)*.012;
+          return [px*baseSpeed+jitter,py*baseSpeed+jitter,(i%5===0?2:(i%2===0?1:0))];
+        }
         case 'heart': { var hp=heartPt(a,0.068*baseSpeed); return [hp[0],hp[1],(i%4?1:2)]; }
         case 'double-heart': { var hp=heartPt(a,(i%2===0?0.072:0.042)*baseSpeed); return [hp[0],hp[1],(i%2===0?1:2)]; }
         case 'winged-heart': {
@@ -11615,6 +12174,65 @@ if (typeof window.THREE === 'undefined') {
           return [(ox+Math.cos(la)*0.34)*baseSpeed,(oy+Math.sin(la)*0.42)*baseSpeed,ci];
         }
         default: {
+          if(idx>=108){
+            var extra=idx-108;
+            var mode=extra%12;
+            var sub=(extra%5)/5;
+            var r0=.62+.42*Math.abs(Math.sin(a*(2+mode)));
+            if(mode===0){
+              var hp=heartPt(a,(.045+.012*sub)*baseSpeed);
+              return [hp[0],hp[1],(i%3===0?2:1)];
+            }
+            if(mode===1){
+              var pts=5+(extra%4), rr=.44+.58*Math.pow(Math.abs(Math.cos(pts*a*.5)),1.25);
+              return [Math.cos(a)*rr*baseSpeed,Math.sin(a)*rr*baseSpeed,(i%4===0?2:0)];
+            }
+            if(mode===2){
+              var ringCount=2+(extra%3), ringR=(.34+(i%ringCount)*(0.68/ringCount));
+              return [Math.cos(a)*ringR*baseSpeed,Math.sin(a)*ringR*baseSpeed,i%ringCount];
+            }
+            if(mode===3){
+              var petal=5+(extra%7), rr=.48+.48*Math.pow(Math.abs(Math.cos(petal*a*.5)),1.7);
+              return [Math.cos(a)*rr*baseSpeed,Math.sin(a)*rr*baseSpeed,(i%5===0?2:1)];
+            }
+            if(mode===4){
+              var side=i%2===0?-1:1, u=t;
+              return [side*(.18+u*.82)*baseSpeed,(-.62+u*1.25+.22*Math.sin(u*Math.PI*2))*baseSpeed,(i%4===0?2:0)];
+            }
+            if(mode===5){
+              var wing=i%2===0?-1:1, rr=.35+.55*t;
+              return [wing*(.18+Math.cos(a)*rr)*baseSpeed,Math.sin(a)*rr*.72*baseSpeed,(i%3===0?2:1)];
+            }
+            if(mode===6){
+              var cup=i%3, ox=[-.42,0,.42][cup], oy=[.18,-.18,.18][cup];
+              var rr=.28+.18*Math.sin(t*Math.PI);
+              return [(ox+Math.cos(a)*rr)*baseSpeed,(oy+Math.sin(a)*rr)*baseSpeed,cup];
+            }
+            if(mode===7){
+              var ears=i%4, ang=a0+tau*((i/4)/Math.max(1,count/4));
+              var rr=.48+.34*Math.abs(Math.sin(ang*2));
+              if(ears<2)return [Math.cos(ang)*rr*baseSpeed,Math.sin(ang)*rr*baseSpeed,ears];
+              return [Math.cos(ang)*(.22+.18*Math.cos(ang*3))*baseSpeed,Math.sin(ang)*(.22+.18*Math.sin(ang*3))*baseSpeed,2];
+            }
+            if(mode===8){
+              var orbit=(i%2===0)?1:.58, tilt=.28+(extra%5)*.11;
+              var rx=Math.cos(a)*orbit*baseSpeed, ry=Math.sin(a)*(.34+.08*(extra%3))*baseSpeed;
+              return [rx*Math.cos(tilt)-ry*Math.sin(tilt),rx*Math.sin(tilt)+ry*Math.cos(tilt),i%3];
+            }
+            if(mode===9){
+              var corners=i%4, u=(t*4)%1;
+              var pts=[[0,-.95],[.95,0],[0,.95],[-.95,0]];
+              var p1=pts[corners],p2=pts[(corners+1)%4];
+              return [(p1[0]+(p2[0]-p1[0])*u)*baseSpeed,(p1[1]+(p2[1]-p1[1])*u)*baseSpeed,corners%3];
+            }
+            if(mode===10){
+              var band=i%5, yy=(band-2)*.28, rr=.18+.62*Math.abs(Math.sin(a*.5));
+              return [Math.cos(a)*rr*baseSpeed,(yy+Math.sin(a)*rr*.58)*baseSpeed,band%3];
+            }
+            var rr=.42+.55*t;
+            var swirl=a+t*tau*(1.4+(extra%4)*.35);
+            return [Math.cos(swirl)*rr*baseSpeed,Math.sin(swirl)*rr*baseSpeed,(i%5===0?2:0)];
+          }
           // Rich parameterized bloom/celebration variations for remaining shapes
           var modFreq=2+(idx%7);
           var rMod=0.55+0.48*Math.abs(Math.sin(a*modFreq+idx*0.4));
@@ -11638,6 +12256,7 @@ if (typeof window.THREE === 'undefined') {
       else if(style.indexOf('spiral')!==-1||style==='galaxy-vortex')baseCount=86;
 
       var count=Math.max(22,Math.round(baseCount*size*scalePerf));
+      if(style==='ingkay-firework')count=Math.max(720,Math.round(720*size*scalePerf));
       var baseSpeed=(style.indexOf('willow')!==-1||style==='time-rain'||style==='petal-drift')?2.45:3.35;
       var a0=Math.random()*Math.PI*2;
 
@@ -12014,16 +12633,32 @@ if (typeof window.THREE === 'undefined') {
         if(!running)start();
         hideHeadingForFireworks();
         var w=viewW,h=viewH;
-        var volley=[
-          {x:w*.18,y:h*.28,st:'spiral',sz:1.05,p:palettes[1],d:0},
-          {x:w*.36,y:h*.19,st:'double-ring',sz:1.25,p:palettes[0],d:150},
-          {x:w*.54,y:h*.15,st:'weeping-willow',sz:1.45,p:palettes[3],d:300},
-          {x:w*.72,y:h*.20,st:'dahlia',sz:1.2,p:palettes[2],d:450},
-          {x:w*.84,y:h*.27,st:'heart',sz:1.15,p:palettes[4],d:600}
-        ];
-        volley.forEach(function(item){
-          queueLaunch(item.d,item.x,item.y,item.st,item.sz,item.p);
+        var slotCenters=[.18,.34,.50,.66,.82];
+        var rowTops=[.18,.29,.40];
+        styles.forEach(function(style,index){
+          var wave=Math.floor(index/5);
+          var slot=index%5;
+          var row=rowTops[(wave%3)];
+          var stagger=wave*820;
+          var sameWaveOffset=(slot%2)*170;
+          var delay=stagger+sameWaveOffset;
+          var x=w*slotCenters[slot]+(wave%2?18:-18);
+          var y=h*(row+(slot%2)*.035);
+          var pairCount=(wave%4===2)?3:(wave%4===1?2:1);
+          var size=pairCount>1?(.82+((slot%3)*.08)):(.92+((slot%3)*.10));
+          var palette=palettes[(index+wave)%palettes.length];
+          for(var n=0;n<pairCount;n++){
+            var spread=(n-(pairCount-1)/2)*w*.075;
+            queueLaunch(delay+n*45,x+spread,y+(n%2)*h*.025,style,size,palette);
+          }
         });
+        var grandDelay=styles.length/5*820+1500;
+        queueLaunch(grandDelay,w*.50,h*.16,'nova-flash',2.25,['#fff7dc','#ff9fc4','#bda8ff']);
+        queueLaunch(grandDelay+650,w*.50,h*.43,'ingkay-firework',2.15,['#ff86ad','#ffd1df','#fff7dc']);
+        queueLaunch(grandDelay+1450,w*.30,h*.29,'heart',1.55,['#fff7dc','#ff86ad','#ffd1df']);
+        queueLaunch(grandDelay+1450,w*.70,h*.29,'heart',1.55,['#fff7dc','#ff86ad','#ffd1df']);
+        queueLaunch(grandDelay+1720,w*.50,h*.26,'double-heart',1.75,['#fff7dc','#ff86ad','#ffd1df']);
+        queueLaunch(grandDelay+2250,w*.50,h*.16,'galaxy-vortex',1.9,['#fff7dc','#ffd1df','#bda8ff']);
         scheduleHeadingRestore();
         cycleMessage();
       });

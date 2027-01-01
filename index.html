@@ -2358,8 +2358,10 @@
     mask-image:radial-gradient(circle,#000,transparent 72%);animation:asmr-stars 18s linear infinite;
   }
   @keyframes asmr-stars{to{transform:translate3d(42px,42px,0)}}
-  .asmr-shell{position:relative;z-index:1;width:min(980px,96vw);max-height:92vh;overflow:auto;text-align:center;scrollbar-width:none;-ms-overflow-style:none}
-  .asmr-shell::-webkit-scrollbar{display:none}
+  .asmr-shell{position:relative;z-index:1;width:min(980px,96vw);max-height:92vh;overflow-y:auto;overflow-x:hidden;text-align:center;scrollbar-width:thin;scrollbar-color:#e9a9c5 #ffffff18;overscroll-behavior:contain;touch-action:pan-y;padding:0 12px 8px 4px}
+  .asmr-shell::-webkit-scrollbar{width:9px}
+  .asmr-shell::-webkit-scrollbar-track{background:#ffffff18;border-radius:999px}
+  .asmr-shell::-webkit-scrollbar-thumb{background:#e9a9c5aa;border:2px solid transparent;background-clip:padding-box;border-radius:999px}
   .asmr-kicker{margin:0 0 8px;font:600 11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd1e1}
   .asmr-title{margin:0;font:400 clamp(34px,6vw,58px)/1 Georgia,serif;color:#fff7fb;text-shadow:0 8px 30px #0004}
   .asmr-copy{margin:10px auto 22px;max-width:560px;color:#eadbe6;font:15px/1.6 system-ui,sans-serif}
@@ -2380,8 +2382,8 @@
   .asmr-orb .asmr-icon:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #ffffff22;animation:asmr-orb-ring 3.8s ease-out -.9s infinite}
   @keyframes asmr-orb-ring{0%{scale:.72;opacity:.8}100%{scale:1.45;opacity:0}}
   @keyframes asmr-breathe{50%{scale:1.12;box-shadow:0 0 36px #f29dbc66}}
-  .asmr-squish .asmr-icon{transition:transform .18s cubic-bezier(.2,.9,.3,1.5)}
-  .asmr-squish.pressed .asmr-icon{transform:scale(.82,1.12)}
+  .asmr-squish .asmr-icon{transition:none!important}
+  .asmr-squish.pressed .asmr-icon{transform:none!important}
   .asmr-squish .persian-cat{position:relative;width:86px;height:86px;border:2px solid #f8e4dc;border-radius:46% 46% 42% 42%;background:linear-gradient(145deg,#fff8ef,#dccfd0);box-shadow:inset -8px -12px 18px #9d7f9138,0 14px 28px #0004;overflow:visible}
   .persian-ear{position:absolute;top:-8px;width:30px;height:34px;border:2px solid #f8e4dc;border-radius:70% 20% 30% 20%;background:#ead8d7;z-index:-1}
   .persian-ear.ear-left{left:4px;transform:rotate(-24deg)}.persian-ear.ear-right{right:4px;transform:scaleX(-1) rotate(-24deg)}
@@ -2389,8 +2391,7 @@
   .persian-eye{position:absolute;top:23px;width:9px;height:12px;border-radius:50%;background:#5d4a62;box-shadow:inset 2px 2px #fff8}
   .persian-eye.eye-left{left:15px}.persian-eye.eye-right{right:15px}
   .persian-nose{position:absolute;left:50%;top:38px;width:10px;height:7px;border-radius:50% 50% 60% 60%;background:#e58fa8;transform:translateX(-50%)}
-  .persian-cat.purring{animation:persian-purr .22s ease-in-out infinite alternate}
-  @keyframes persian-purr{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-2px) rotate(1deg)}}
+  .persian-cat.purring{animation:none!important}
   .asmr-sound-toggle,.asmr-return{border:1px solid #ffffff55;border-radius:999px;padding:10px 18px;background:#ffffff12;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px #0003}
   .asmr-controls{display:flex;justify-content:center;gap:10px;margin-top:18px}
   .asmr-rain-window{background:linear-gradient(145deg,#ffffff12,#6d94bd22)}
@@ -2452,10 +2453,7 @@
   .detail-cat .cat-eye{position:absolute;top:78px;width:20px;height:27px;border-radius:50%;background:#504058;box-shadow:inset 5px 5px #ffffff88}
   .detail-cat .cat-eye.left{left:78px}.detail-cat .cat-eye.right{right:78px}
   .detail-cat .cat-nose{position:absolute;left:50%;top:123px;width:22px;height:14px;border-radius:50% 50% 65% 65%;background:#df8aa3;transform:translateX(-50%)}
-  .detail-cat.purring{animation:detail-cat-purr .16s ease-in-out infinite alternate}
-  .detail-cat.shy{animation:detail-cat-shy 2.4s cubic-bezier(.22,.84,.25,1) forwards}
-  @keyframes detail-cat-purr{from{transform:translate(-50%,-50%) rotate(-.8deg) translateY(0)}to{transform:translate(-50%,-50%) rotate(.8deg) translateY(-4px)}}
-  @keyframes detail-cat-shy{0%,100%{transform:translate(-50%,-50%)}45%{transform:translate(82%, -50%) rotate(4deg)}55%{transform:translate(82%, -50%) rotate(4deg)}}
+  .detail-cat.purring,.detail-cat.shy{animation:none!important;transform:translate(-50%,-50%)!important}
   .detail-stress-cloud{display:none}
   .detail-stress-cloud:before,.detail-stress-cloud:after{content:"";position:absolute;border-radius:50%;background:#fff}
   .detail-stress-cloud:before{width:180px;height:180px;left:80px;top:-70px}.detail-stress-cloud:after{width:230px;height:230px;right:55px;top:-95px}
@@ -4030,7 +4028,7 @@ if (typeof window.THREE === 'undefined') {
      var cat=document.createElement('div');cat.className='detail-cat';
      cat.innerHTML='<span class="cat-ears"><span class="cat-ear"></span><span class="cat-ear"></span></span><span class="cat-face"><span class="cat-eye left"></span><span class="cat-eye right"></span><span class="cat-nose"></span></span>';
      detailCanvas.appendChild(cat);
-     cat.addEventListener('click',function(){cat.classList.remove('purring','shy');void cat.offsetWidth;cat.classList.add('purring','shy');purr();setTimeout(function(){cat.classList.remove('purring','shy');},2600+(purrIndex%4)*180);});
+     cat.addEventListener('click',function(){purr();});
    } else if(kind==='rain'){
      var rain=document.createElement('div');rain.className='detail-rain';detailCanvas.appendChild(rain);
      var rainbow=document.createElement('div');rainbow.className='detail-rainbow';rain.appendChild(rainbow);
@@ -12931,11 +12929,7 @@ if (typeof window.THREE === 'undefined') {
       e.stopPropagation();
       playCatPurrChirp();
       if (typeof window.__letterHaptic === 'function') window.__letterHaptic([10, 20, 10]);
-      catEl.classList.remove('is-blinking', 'is-twitching');
-      void catEl.offsetWidth;
-      catEl.classList.add('is-blinking', 'is-twitching');
-      setTimeout(function(){ catEl.classList.remove('is-blinking'); }, 360);
-      setTimeout(function(){ catEl.classList.remove('is-twitching'); }, 1150);
+      /* Keep the cat perfectly still; the click only plays its purr. */
     });
   }
 
